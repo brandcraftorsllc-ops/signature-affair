@@ -32,6 +32,7 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/thesignaturesffairga",
   instagramHandle: "@thesignaturesffairga",
   tiktok: "https://www.tiktok.com/@thesignatureaffair",
+  facebook: "https://www.facebook.com/profile.php?id=61572685400422",
 };
 
 /**
@@ -43,10 +44,14 @@ export const NAV_LINKS: { label: string; href: string; homeHref?: string; route?
   { label: "Home", href: "/", homeHref: "#top" },
   { label: "Events", href: "/events", route: "/events" },
   { label: "Academy", href: "/academy", route: "/academy" },
-  { label: "Portfolio", href: "/#portfolio", homeHref: "#portfolio" },
-  { label: "About Dee", href: "/#about", homeHref: "#about" },
-  { label: "Contact", href: "#inquire" },
+  { label: "Portfolio", href: "/portfolio", route: "/portfolio" },
+  { label: "About Dee", href: "/about", route: "/about" },
+  { label: "Contact", href: "/contact", route: "/contact" },
 ];
+
+/** Where "Plan My Event" / "Join the Academy" go from pages that don't have their own form. */
+export const CONTACT_EVENT = "/contact?tab=event";
+export const CONTACT_ACADEMY = "/contact?tab=academy";
 
 export const SITE_URL = "https://signature-affair.vercel.app";
 
@@ -134,6 +139,21 @@ export const PORTFOLIO: PortfolioItem[] = [
 export const CLASS_OPTIONS = ["Day-of Coordinator", "Event Planning Business", "Event Design & Décor", "Private Mentorship"] as const;
 export type ClassOption = (typeof CLASS_OPTIONS)[number];
 
+/** Formats are fixed by class: the three classes are in person, private mentorship is virtual. */
+export type ClassFormat = "In-Person" | "Virtual";
+export function formatForClass(option: string): ClassFormat | null {
+  if (!option) return null;
+  return option === "Private Mentorship" ? "Virtual" : "In-Person";
+}
+
+/** URL slugs accepted by /contact?class=…, mapped to dropdown values. */
+export const CLASS_SLUGS: Record<string, ClassOption> = {
+  "day-of-coordinator": "Day-of Coordinator",
+  "event-planning-business": "Event Planning Business",
+  "event-design-decor": "Event Design & Décor",
+  "private-mentorship": "Private Mentorship",
+};
+
 export const CLASSES: {
   id: string;
   option: ClassOption;
@@ -212,6 +232,7 @@ export const TESTIMONIAL_ROWS = [
 export const FOOTER_EVENTS = [
   { label: "Luxury Event Design & Décor", href: "/events#design-decor" },
   { label: "Full-Service Planning", href: "/events#full-service-planning" },
+  { label: "Partial Planning", href: "/events#partial-planning" },
   { label: "Day-of Coordination", href: "/events#day-of-coordination" },
   { label: "Weddings", href: "/events#weddings" },
   { label: "Corporate Events", href: "/events#corporate-events" },
@@ -254,8 +275,8 @@ export const EVENT_TYPES = [
   },
 ];
 
-/** The three homepage service offerings, with what each covers. */
-export const EVENT_SERVICES = [
+/** The homepage service offerings, with what each covers. */
+export const EVENT_SERVICES: { id: string; eyebrow?: string; title: string; body: string; covers: string[] }[] = [
   {
     id: "design-decor",
     eyebrow: "Signature offering",
@@ -268,6 +289,12 @@ export const EVENT_SERVICES = [
     title: "Full-Service Planning",
     body: "Every detail handled from start to finish.",
     covers: ["Budget", "Vendors", "Timeline", "Design"],
+  },
+  {
+    id: "partial-planning",
+    title: "Partial Planning",
+    body: "Need support with just part of your event? We step in where you need us most.",
+    covers: ["Vendor sourcing", "Design guidance", "Planning support"],
   },
   {
     id: "day-of-coordination",
@@ -286,7 +313,11 @@ export const EVENT_STEPS = [
 
 /* ---------- Academy page ---------- */
 
-export const ACADEMY_FORMATS = ["In-Person Hands-On", "Virtual", "One-on-One Mentorship"];
+export const ACADEMY_FORMATS = ["In-Person Hands-On Classes", "Virtual One-on-One Mentorship"];
+
+/** Shared intro line, worded so the three classes read as in person only. */
+export const ACADEMY_INTRO =
+  "Hands-on, in-person classes in Georgia for aspiring day-of coordinators, event planners and designers, taught by Dee, plus virtual one-on-one mentorship.";
 
 export const ACADEMY_VALUES = [
   {
@@ -317,8 +348,8 @@ export const ACADEMY_FAQ = [
     a: "Aspiring day-of coordinators, event planners and designers, whether you are just starting out or already planning events.",
   },
   {
-    q: "What is the difference between in-person and virtual classes?",
-    a: "In-person classes are hands-on in Georgia. Virtual classes are taught live online. Contact us for details on schedules and what each format includes.",
+    q: "Are the classes in person or virtual?",
+    a: "The three classes are taught in person and hands-on in Georgia. Private mentorship is one-on-one and virtual. Contact us for details on schedules.",
   },
   {
     q: "What should I bring?",
@@ -326,7 +357,7 @@ export const ACADEMY_FAQ = [
   },
   {
     q: "How large are the classes?",
-    a: "Class sizes vary by class and format. Contact us for details.",
+    a: "Class sizes vary by class. Contact us for details.",
   },
   {
     q: "Do I receive a certificate?",

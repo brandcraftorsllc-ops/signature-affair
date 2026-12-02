@@ -36,6 +36,13 @@ export function ButtonLink({
 }) {
   const cls = buttonCls(variant, size, className);
   const inner = <span className="relative z-10">{children}</span>;
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={typeof children === "string" ? `${children} (opens in a new tab)` : undefined} className={cls}>
+        {inner}
+      </a>
+    );
+  }
   return href.startsWith("#") ? (
     <a href={href} className={cls}>
       {inner}

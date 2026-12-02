@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plane } from "lucide-react";
-import { CLASS_OPTIONS, CONTACT, IMG } from "@/lib/content";
+import { CLASS_OPTIONS, CLASS_SLUGS, CONTACT, IMG, formatForClass } from "@/lib/content";
 import { INQUIRY_PRESET_EVENT, type InquiryPreset } from "@/lib/inquiry";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,8 +16,7 @@ const labelCls = "mb-2 block text-[10.5px] uppercase tracking-[0.18em] text-ivor
 
 const EVENT_TYPES = ["Wedding", "Corporate", "Birthday", "Shower", "Anniversary", "Other"];
 const BUDGETS = ["Under $3,000", "$3,000 – $6,000", "$6,000 – $12,000", "$12,000 – $25,000", "$25,000+", "Not sure yet"];
-const SERVICES = ["Design & Décor", "Full Planning", "Day-of Coordination"];
-const FORMATS = ["In-person", "Virtual"];
+const SERVICES = ["Design & Décor", "Full Planning", "Partial Planning", "Day-of Coordination"];
 const LEVELS = ["Just starting", "Some experience", "Already planning events"];
 
 function validate(data: FormData, choiceField: string, choiceMsg: string): Errors {
@@ -63,6 +62,7 @@ function Select({
   options,
   value,
   onChange,
+  disabled,
 }: {
   id: string;
   name: string;
@@ -70,10 +70,11 @@ function Select({
   options: readonly string[];
   value?: string;
   onChange?: (v: string) => void;
+  disabled?: boolean;
 }) {
   const controlled = value !== undefined ? { value, onChange: (e: React.ChangeEvent<HTMLSelectElement>) => onChange?.(e.target.value) } : { defaultValue: "" };
   return (
-    <select id={id} name={name} {...controlled} className={fieldCls}>
+    <select id={id} name={name} {...controlled} disabled={disabled} className={`${fieldCls} disabled:cursor-not-allowed disabled:opacity-60`}>
       <option value="">{placeholder}</option>
       {options.map((o) => (
         <option key={o} value={o}>
@@ -201,6 +202,8 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
   const [classChoice, setClassChoice] = useState(preset.value);
+  // Derived, so changing the class always resets the format and a stale value can't be submitted.
+  const format = formatForClass(classChoice);
 
   // A "Reserve My Seat" / "Request Mentorship" click elsewhere on the page selects that class.
   useEffect(() => {
@@ -213,7 +216,13 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
       className="space-y-5"
       onSubmit={(e) => {
         e.preventDefault();
-        const errs = validate(new FormData(e.currentTarget), "classChoice", "Choose a class or mentorship.");
+        const data = new FormData(e.currentTarget);
+        const errs = validate(data, "classChoice", "Choose a class or mentorship.");
+        // Format is fixed by class (classes in person, mentorship virtual); reject any other combination.
+        const expected = formatForClass(String(data.get("classChoice") ?? ""));
+        if (expected && data.get("format") !== expected) {
+          errs.format = `${data.get("classChoice")} is offered ${expected === "Virtual" ? "virtually" : "in person"} only.`;
+        }
         setErrors(errs);
         setDone(Object.keys(errs).length === 0);
       }}
@@ -238,8 +247,15 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
             onChange={setClassChoice}
           />
         </Field>
-        <Field id="ac-format" label="Preferred format">
-          <Select id="ac-format" name="format" placeholder="Select one" options={FORMATS} />
+        <Field id="ac-format" label="Preferred format" error={errors.format}>
+          <Select
+            id="ac-format"
+            name="format"
+            placeholder={format ? "Select one" : "Select a class first"}
+            options={format ? [format] : []}
+            value={format ?? ""}
+            disabled={!format}
+          />
         </Field>
         <Field id="ac-level" label="Experience level" span>
           <Select id="ac-level" name="level" placeholder="Select one" options={LEVELS} />
@@ -260,9 +276,29 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
   );
 }
 
-export function Inquire({ initialTab = "event" }: { initialTab?: Tab }) {
+export function Inquire({
+  initialTab = "event",
+  readQuery = false,
+  showHeading = true,
+}: {
+  initialTab?: Tab;
+  /** On /contact: honor ?tab=event|academy and ?class=<slug>. */
+  readQuery?: boolean;
+  /** Pages with their own H1 above the form can hide the section heading. */
+  showHeading?: boolean;
+}) {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [classPreset, setClassPreset] = useState({ value: "", n: 0 });
+
+  useEffect(() => {
+    if (!readQuery) return;
+    const q = new URLSearchParams(window.location.search);
+    const cls = CLASS_SLUGS[q.get("class") ?? ""];
+    const t = q.get("tab");
+    if (cls || t === "academy") setTab("academy");
+    else if (t === "event") setTab("event");
+    if (cls) setClassPreset((p) => ({ value: cls, n: p.n + 1 }));
+  }, [readQuery]);
 
   useEffect(() => {
     const onPreset = (e: Event) => {
@@ -298,14 +334,17 @@ export function Inquire({ initialTab = "event" }: { initialTab?: Tab }) {
       </div>
 
       <div className="relative mx-auto max-w-3xl px-5 py-24 sm:px-8 lg:py-32">
-        <Reveal className="text-center">
-          <p className="label-caps text-copper">Let&apos;s begin</p>
-          <h2 className="mt-4 font-display text-[clamp(2.1rem,4.4vw,3.2rem)] font-medium leading-[1.1] text-ivory">
-            Start your <span className="text-copper-grad italic">signature affair.</span>
-          </h2>
-        </Reveal>
+        {!showHeading && <h2 className="sr-only">Inquiry form</h2>}
+        {showHeading && (
+          <Reveal className="mb-10 text-center">
+            <p className="label-caps text-copper">Let&apos;s begin</p>
+            <h2 className="mt-4 font-display text-[clamp(2.1rem,4.4vw,3.2rem)] font-medium leading-[1.1] text-ivory">
+              Start your <span className="text-copper-grad italic">signature affair.</span>
+            </h2>
+          </Reveal>
+        )}
 
-        <Reveal delay={120} className="mt-10">
+        <Reveal delay={120}>
           <div className="glass-dark rounded-[28px] p-6 sm:p-10">
             <div className="relative grid grid-cols-2 gap-1 rounded-full border border-copper/30 bg-signature/50 p-1">
               <span

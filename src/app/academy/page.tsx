@@ -10,13 +10,13 @@ import { Inquire } from "@/components/sections/Inquire";
 import { LocationBand } from "@/components/sections/LocationBand";
 import { ButtonLink } from "@/components/ui/buttons";
 import { InquiryButton } from "@/components/ui/InquiryButton";
-import { ACADEMY_FORMATS, IMG, TESTIMONIAL_ROWS } from "@/lib/content";
+import { ACADEMY_FORMATS, ACADEMY_INTRO, IMG, TESTIMONIAL_ROWS } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "The Signature Affair Academy | Event Planning & Design Classes in Georgia",
   description:
-    "Hands-on classes for aspiring day-of coordinators, event planners and designers, taught by Dee. In person in Georgia, live online, or one-on-one mentorship.",
+    ACADEMY_INTRO,
   path: "/academy",
   image: IMG.pathAcademy,
   imageAlt: "Gold charger place setting styled with a single ivory rose",
@@ -34,7 +34,7 @@ export default function AcademyPage() {
         eyebrow="The Signature Affair Academy"
         lead="Turn your passion"
         accent="into your profession."
-        intro="Hands-on classes for aspiring day-of coordinators, event planners and designers, taught by Dee. In person in Georgia, live online, or one-on-one."
+        intro={ACADEMY_INTRO}
         actions={
           <>
             <ButtonLink href="#classes">Reserve My Seat</ButtonLink>

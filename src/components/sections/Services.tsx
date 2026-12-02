@@ -14,6 +14,12 @@ const CANDLES = [
 
 const GLASS = [
   { title: "Full-Service Planning", body: "Every detail handled from start to finish.", meta: "Budget, vendors, timeline, design", delay: 120 },
+  {
+    title: "Partial Planning",
+    body: "Need support with just part of your event? We step in where you need us most.",
+    meta: "Vendor sourcing, design guidance, planning support",
+    delay: 170,
+  },
   { title: "Day-of Coordination", body: "You enjoy the day. We run the timeline.", meta: "Rehearsal through send-off", delay: 220 },
 ];
 
@@ -25,7 +31,7 @@ const CATEGORIES = [
 
 function Inquire() {
   return (
-    <span className="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-copper opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100">
+    <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-copper opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100">
       Inquire
       <ArrowRight className="h-3.5 w-3.5" />
     </span>
@@ -102,14 +108,14 @@ export function Services() {
               <Reveal key={g.title} delay={g.delay} className="flex-1">
                 <a
                   href="#inquire"
-                  className="glass-dark group flex h-full flex-col justify-between rounded-[28px] p-7 transition-colors duration-700 hover:border-copper/70 sm:p-9"
+                  className="glass-dark group flex h-full flex-col justify-between rounded-[28px] p-7 transition-colors duration-700 hover:border-copper/70 sm:p-9 lg:px-8 lg:py-6"
                 >
                   <div>
                     <h3 className="font-display text-[clamp(1.35rem,2.2vw,1.8rem)] leading-tight text-ivory">{g.title}</h3>
-                    <p className="mt-3 text-[15.5px] leading-relaxed text-ivory/70">{g.body}</p>
+                    <p className="mt-2 text-[15.5px] leading-relaxed text-ivory/70">{g.body}</p>
                   </div>
-                  <div>
-                    <p className="label-caps mt-6 text-copper/70">{g.meta}</p>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4">
+                    <p className="label-caps text-copper/70">{g.meta}</p>
                     <Inquire />
                   </div>
                 </a>

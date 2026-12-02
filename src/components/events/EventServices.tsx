@@ -28,7 +28,7 @@ export function EventServices() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {EVENT_SERVICES.map((s, i) => (
             <Reveal key={s.id} delay={i * 110}>
               <article

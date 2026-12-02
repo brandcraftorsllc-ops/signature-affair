@@ -2,16 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Music2 } from "lucide-react";
 import { CONTACT, FOOTER_ACADEMY, FOOTER_EVENTS, INFO_DIALOGS } from "@/lib/content";
 import { Logo } from "@/components/ui/Logo";
-import { InstagramIcon } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { InfoDialog } from "@/components/ui/Modal";
 
 type DialogKey = keyof typeof INFO_DIALOGS;
 
-const socialCls =
-  "flex h-11 w-11 items-center justify-center rounded-full border border-copper/30 text-copper-light transition-colors hover:border-copper hover:text-ivory";
 const linkCls = "text-[13.5px] text-ivory/60 transition-colors hover:text-ivory";
 const legalCls = "text-[11.5px] uppercase tracking-[0.16em] text-ivory/45 transition-colors hover:text-copper-light";
 
@@ -33,26 +30,7 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ivory/55">
               Luxury event planning and design, plus event planning classes, serving {CONTACT.area}.
             </p>
-            <div className="mt-6 flex gap-3">
-              <a
-                href={CONTACT.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="The Signature Affair on Instagram (opens in a new tab)"
-                className={socialCls}
-              >
-                <InstagramIcon className="h-4 w-4" />
-              </a>
-              <a
-                href={CONTACT.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="The Signature Affair on TikTok (opens in a new tab)"
-                className={socialCls}
-              >
-                <Music2 className="h-4 w-4" />
-              </a>
-            </div>
+            <SocialLinks className="mt-6" />
           </div>
 
           <div className="md:col-span-2">
@@ -102,7 +80,16 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-copper/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11.5px] uppercase tracking-[0.16em] text-ivory/35">© 2026 The Signature Affair, LLC</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            {[
+              ["Portfolio", "/portfolio"],
+              ["About Dee", "/about"],
+              ["Contact", "/contact"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className={legalCls}>
+                {label}
+              </Link>
+            ))}
             <button type="button" className={legalCls} onClick={() => setDialog("privacy")}>
               Privacy
             </button>

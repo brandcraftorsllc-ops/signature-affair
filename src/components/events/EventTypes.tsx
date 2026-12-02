@@ -1,4 +1,4 @@
-import { EVENT_TYPES } from "@/lib/content";
+import { CONTACT_EVENT, EVENT_TYPES } from "@/lib/content";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionIntro } from "@/components/ui/SectionIntro";
@@ -51,7 +51,7 @@ export function EventTypes() {
                       </li>
                     ))}
                   </ul>
-                  <ButtonLink href="#inquire" variant="ivory" size="md" className="mt-7 w-full sm:w-auto sm:self-start">
+                  <ButtonLink href={CONTACT_EVENT} variant="ivory" size="md" className="mt-7 w-full sm:w-auto sm:self-start">
                     Plan My Event
                   </ButtonLink>
                 </div>

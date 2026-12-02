@@ -15,7 +15,7 @@ export function ClassCards() {
             eyebrow="Classes"
             lead="Learn the craft"
             accent="by doing."
-            body="Three classes taught by Dee, in person in Georgia or live online. Inquire for upcoming dates."
+            body="Three hands-on classes taught by Dee, in person in Georgia. Inquire for upcoming dates."
           />
         </Reveal>
 
@@ -36,7 +36,7 @@ export function ClassCards() {
                     <h3 className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-ivory">{c.title}</h3>
                     <p className="mt-3 text-[15.5px] leading-relaxed text-ivory/70">{c.body}</p>
                     <div className="mt-5 flex flex-wrap items-center gap-2">
-                      {["In-person", "Virtual"].map((f) => (
+                      {["In-Person"].map((f) => (
                         <span
                           key={f}
                           className="rounded-full bg-ivory/10 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ivory/80"

@@ -9,7 +9,7 @@ import { LocationBand } from "@/components/sections/LocationBand";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Inquire } from "@/components/sections/Inquire";
 import { ButtonLink } from "@/components/ui/buttons";
-import { TESTIMONIAL_ROWS } from "@/lib/content";
+import { CONTACT_EVENT, TESTIMONIAL_ROWS } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 const HERO_IMG = "/images/events/newlyweds-dance-gold-floor.jpg";
@@ -38,7 +38,7 @@ export default function EventsPage() {
         intro="Luxury weddings, corporate events and milestone celebrations, planned and designed across Georgia and beyond."
         actions={
           <>
-            <ButtonLink href="#inquire">Plan My Event</ButtonLink>
+            <ButtonLink href={CONTACT_EVENT}>Plan My Event</ButtonLink>
             <ButtonLink href="#portfolio" variant="outline">
               View Portfolio
             </ButtonLink>
@@ -48,7 +48,7 @@ export default function EventsPage() {
       <EventTypes />
       <EventServices />
       <EventProcess />
-      <Portfolio />
+      <Portfolio mode="expand" />
       <SignatureStatement />
       <LocationBand
         heading={

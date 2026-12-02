@@ -1,33 +1,69 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
-/** Full-screen overlay used by the lightbox and the info dialogs. Closes on Escape or backdrop click. */
+const FOCUSABLE = 'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Full-screen overlay used by the lightbox and the info dialogs. Closes on Escape or backdrop click,
+ * keeps keyboard focus inside while open, and returns focus to the opener on close.
+ */
 export function Overlay({
   label,
   onClose,
+  onKeyDown,
   className,
   children,
 }: {
   label: string;
   onClose: () => void;
+  onKeyDown?: (e: KeyboardEvent) => void;
   className: string;
   children: React.ReactNode;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const keyRef = useRef(onKeyDown);
+  keyRef.current = onKeyDown;
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const opener = document.activeElement as HTMLElement | null;
+    const first = ref.current?.querySelector<HTMLElement>(FOCUSABLE);
+    first?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key === "Tab" && ref.current) {
+        const items = [...ref.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+        if (!items.length) return;
+        const [a, z] = [items[0], items[items.length - 1]];
+        if (e.shiftKey && document.activeElement === a) {
+          e.preventDefault();
+          z.focus();
+        } else if (!e.shiftKey && document.activeElement === z) {
+          e.preventDefault();
+          a.focus();
+        } else if (!ref.current.contains(document.activeElement)) {
+          e.preventDefault();
+          a.focus();
+        }
+        return;
+      }
+      keyRef.current?.(e);
+    };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      opener?.focus?.({ preventScroll: true });
     };
   }, [onClose]);
 
   return (
     <div
+      ref={ref}
       role="dialog"
       aria-modal="true"
       aria-label={label}

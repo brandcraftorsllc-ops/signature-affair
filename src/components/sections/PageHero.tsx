@@ -17,7 +17,7 @@ export function PageHero({
   lead: string;
   accent: string;
   intro: string;
-  actions: React.ReactNode;
+  actions?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
@@ -52,9 +52,11 @@ export function PageHero({
           >
             {intro}
           </p>
-          <div className="saf-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "1200ms" }}>
-            {actions}
-          </div>
+          {actions && (
+            <div className="saf-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "1200ms" }}>
+              {actions}
+            </div>
+          )}
           {children && (
             <div className="saf-rise mt-9" style={{ animationDelay: "1400ms" }}>
               {children}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 40">
+  <title>Magnolia ornament</title>
+  <!-- The magnolia from The Signature Affair monogram, hand-traced as a single-color copper emblem.
+       Petals are solid; each front petal cuts a thin gap out of the petals behind it. -->
+  <defs>
+    <path id="p1" d="M16.6 27C10.6 20.2 10.1 9.2 15.6 2.6c6 5.4 9 14.4 7 22.4Z"/>
+    <path id="p2" d="M19.6 24.2C19 14 25 7.6 33 7.6c5.5 5.4 4.5 15.4-3 21.4Z"/>
+    <path id="p3" d="M20.2 27.2C14.2 22.6 6.2 21.6 1.6 23.6c3 6.5 10.5 9.5 19 7Z"/>
+    <path id="p4" d="M23 29.6c6.5-5 16-6 23.4-3-4 6.4-13.4 9-21.9 6.4Z"/>
+    <path id="p5" d="M15.6 30.6c2.5 5 9.5 8 17.4 6.5-2-4.5-7.5-7.5-14-7.5Z"/>
+    <ellipse id="cone" cx="21.6" cy="25.2" rx="4.4" ry="3.2" transform="rotate(-30 21.6 25.2)"/>
+    <mask id="m1"><rect width="48" height="40" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="2.2"><use href="#p2"/><use href="#p3"/><use href="#p4"/><use href="#p5"/><use href="#cone"/></g></mask>
+    <mask id="m2"><rect width="48" height="40" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="2.2"><use href="#p3"/><use href="#p4"/><use href="#p5"/><use href="#cone"/></g></mask>
+    <mask id="m3"><rect width="48" height="40" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="2.2"><use href="#p4"/><use href="#p5"/><use href="#cone"/></g></mask>
+    <mask id="m4"><rect width="48" height="40" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="2.2"><use href="#p5"/><use href="#cone"/></g></mask>
+    <mask id="m5"><rect width="48" height="40" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="2.2"><use href="#cone"/></g></mask>
+    <!-- stamen texture: small seed dots cut out of the cone -->
+    <mask id="mc"><rect width="48" height="40" fill="#fff"/><g fill="#000">
+      <circle cx="19.4" cy="26.4" r=".55"/><circle cx="21.2" cy="27.3" r=".55"/><circle cx="20.6" cy="24.8" r=".55"/>
+      <circle cx="22.5" cy="25.6" r=".55"/><circle cx="22.1" cy="23.4" r=".55"/><circle cx="23.9" cy="24.2" r=".55"/>
+    </g></mask>
+  </defs>
+  <g fill="#C98A5E">
+    <use href="#p1" mask="url(#m1)"/>
+    <use href="#p2" mask="url(#m2)"/>
+    <use href="#p3" mask="url(#m3)"/>
+    <use href="#p4" mask="url(#m4)"/>
+    <use href="#p5" mask="url(#m5)"/>
+    <use href="#cone" mask="url(#mc)"/>
+  </g>
+</svg>

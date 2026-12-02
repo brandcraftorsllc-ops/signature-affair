@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { FlowerDivider } from "@/components/ui/FlowerDivider";
 
 /*
  * Brand statement feature: a copper medallion with concentric hairline rings and
@@ -70,7 +71,7 @@ function Medallion() {
       viewBox="0 0 1200 720"
       aria-hidden="true"
       focusable="false"
-      className="pointer-events-none absolute left-1/2 top-1/2 w-[205vw] max-w-none -translate-x-1/2 -translate-y-1/2 sm:w-[150vw] lg:w-[1200px]"
+      className="pointer-events-none absolute left-1/2 top-1/2 w-[240vw] max-w-none -translate-x-1/2 -translate-y-1/2 sm:w-[150vw] lg:w-[1200px]"
     >
       <defs>
         <linearGradient id="saf-ring-l" x1="0" y1="0" x2="1" y2="0">
@@ -167,21 +168,6 @@ function Medallion() {
   );
 }
 
-function Ornament() {
-  return (
-    <span className="flex items-center justify-center gap-3" aria-hidden="true">
-      <span className="h-px w-10 bg-gradient-to-r from-transparent to-copper/70 sm:w-14" />
-      <svg viewBox="0 0 24 22" className="h-2.5 w-2.5 text-copper">
-        <path
-          fill="currentColor"
-          d="M12 21.6 10.3 20C4.3 14.6.3 11 .3 6.6.3 3 3.1.3 6.6.3c2 0 3.9.9 5.4 2.4C13.5 1.2 15.4.3 17.4.3c3.5 0 6.3 2.7 6.3 6.3 0 4.4-4 8-10 13.4L12 21.6Z"
-        />
-      </svg>
-      <span className="h-px w-10 bg-gradient-to-l from-transparent to-copper/70 sm:w-14" />
-    </span>
-  );
-}
-
 export function SignatureStatement() {
   return (
     <section
@@ -196,17 +182,17 @@ export function SignatureStatement() {
         <div className="relative mx-auto flex min-h-[500px] max-w-7xl items-center justify-center px-5 sm:min-h-[640px] sm:px-8 lg:min-h-[720px]">
           <Medallion />
 
-          <div className="relative flex max-w-[300px] flex-col items-center text-center sm:max-w-[440px]">
+          <div className="relative flex max-w-[320px] flex-col items-center text-center sm:max-w-[480px]">
             <h2
               id="signature-statement"
-              className="font-display text-[clamp(2rem,4.2vw,3.25rem)] font-medium leading-[1.06] text-ivory"
+              className="font-display text-[27px] font-medium leading-[1.08] text-ivory sm:text-[clamp(1.8rem,4.2vw,2.6rem)]"
             >
-              Every Detail.
-              <span className="text-copper-grad block italic">A Signature.</span>
+              Every Detail
+              <span className="text-copper-grad block whitespace-nowrap italic">Deserves A Signature.</span>
             </h2>
 
             <div className="mt-5 sm:mt-6">
-              <Ornament />
+              <FlowerDivider />
             </div>
 
             <p className="mt-4 font-display text-[17px] italic leading-snug text-ivory/80 sm:mt-5 sm:text-[21px]">
@@ -216,7 +202,7 @@ export function SignatureStatement() {
             </p>
 
             <div className="mt-4 sm:mt-5">
-              <Ornament />
+              <FlowerDivider />
             </div>
 
             <p className="mt-4 flex flex-col gap-1.5 text-[12px] uppercase tracking-[0.42em] text-copper-light sm:mt-5 sm:text-[13.5px]">
@@ -226,7 +212,7 @@ export function SignatureStatement() {
             </p>
 
             <div className="mt-4 sm:mt-5">
-              <Ornament />
+              <FlowerDivider />
             </div>
 
             <p className="label-caps mt-3 text-[10px] tracking-[0.34em] text-copper/75 sm:mt-4 sm:text-[10.5px]">

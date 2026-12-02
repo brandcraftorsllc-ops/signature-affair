@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV_LINKS } from "@/lib/content";
+import { CONTACT_ACADEMY, CONTACT_EVENT, NAV_LINKS } from "@/lib/content";
 import { Logo, Monogram } from "@/components/ui/Logo";
 
 export function Header() {
@@ -16,6 +16,9 @@ export function Header() {
     to: isHome ? (l.homeHref ?? l.href) : l.href,
     active: !!l.route && pathname === l.route,
   }));
+  // Homepage CTAs keep their original targets; every other page sends them to /contact.
+  const planHref = isHome ? "#inquire" : CONTACT_EVENT;
+  const academyHref = isHome ? "/academy" : CONTACT_ACADEMY;
 
   useEffect(() => {
     if (!open) return;
@@ -66,14 +69,14 @@ export function Header() {
             </nav>
 
             <div className="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
-              <a
-                href="#inquire"
+              <Link
+                href={planHref}
                 className="btn-shine inline-flex h-11 items-center rounded-full bg-copper px-6 text-[12px] uppercase tracking-[0.18em] text-signature transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <span className="relative z-10">Plan My Event</span>
-              </a>
+              </Link>
               <Link
-                href="/academy"
+                href={academyHref}
                 className="btn-shine inline-flex h-11 items-center rounded-full border border-copper/70 px-6 text-[12px] uppercase tracking-[0.18em] text-copper-light transition-all duration-300 hover:-translate-y-0.5 hover:border-copper hover:text-ivory"
               >
                 <span className="relative z-10">Join the Academy</span>
@@ -141,16 +144,16 @@ export function Header() {
             ))}
           </nav>
           <div className="mt-8 flex flex-col gap-3">
-            <a
-              href="#inquire"
+            <Link
+              href={planHref}
               onClick={close}
               tabIndex={open ? 0 : -1}
               className="flex min-h-[50px] items-center justify-center rounded-full bg-copper text-[12px] uppercase tracking-[0.18em] text-signature"
             >
               Plan My Event
-            </a>
+            </Link>
             <Link
-              href="/academy"
+              href={academyHref}
               onClick={close}
               tabIndex={open ? 0 : -1}
               className="flex min-h-[50px] items-center justify-center rounded-full border border-copper/60 text-[12px] uppercase tracking-[0.18em] text-copper-light"
