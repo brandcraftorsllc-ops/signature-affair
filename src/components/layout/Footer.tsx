@@ -26,7 +26,7 @@ export function Footer() {
               tagCls="text-[9.5px] sm:text-[11px] md:text-[8.5px] lg:text-[11px]"
               layoutCls="items-center md:flex-col md:items-start xl:flex-row xl:items-center"
             />
-            <p className="mt-5 font-script text-[26px] text-copper-light">Every detail, a signature.</p>
+            <p className="mt-5 font-script text-[26px] text-copper-light">Every Detail Deserves A Signature.</p>
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ivory/55">
               Luxury event planning and design, plus event planning classes, serving {CONTACT.area}.
             </p>

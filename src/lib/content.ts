@@ -139,8 +139,11 @@ export const PORTFOLIO: PortfolioItem[] = [
 export const CLASS_OPTIONS = ["Day-of Coordinator", "Event Planning Business", "Event Design & Décor", "Private Mentorship"] as const;
 export type ClassOption = (typeof CLASS_OPTIONS)[number];
 
-/** Formats are fixed by class: the three classes are in person, private mentorship is virtual. */
-export type ClassFormat = "In-Person" | "Virtual";
+/** Preferred format options shown once a class is chosen. */
+export const FORMAT_OPTIONS = ["In-Person", "Virtual"] as const;
+export type ClassFormat = (typeof FORMAT_OPTIONS)[number];
+
+/** Default format for a class: mentorship defaults to Virtual, classes to In-Person. */
 export function formatForClass(option: string): ClassFormat | null {
   if (!option) return null;
   return option === "Private Mentorship" ? "Virtual" : "In-Person";

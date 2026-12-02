@@ -54,7 +54,7 @@ export function Hero() {
       <div className="relative mx-auto flex min-h-[100svh] max-w-7xl items-center px-5 pb-28 pt-32 sm:px-8 lg:pb-24">
         <div className="max-w-2xl">
           <p className="saf-rise font-script text-[26px] text-copper-light sm:text-[32px]" style={{ animationDelay: "700ms" }}>
-            Every detail, a signature
+            Every Detail Deserves A Signature.
           </p>
           <h1
             className="saf-rise mt-3 font-display text-[clamp(2.5rem,6.2vw,5rem)] font-medium leading-[1.04] tracking-[-0.01em] text-ivory"

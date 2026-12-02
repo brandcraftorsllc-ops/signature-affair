@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plane } from "lucide-react";
-import { CLASS_OPTIONS, CLASS_SLUGS, CONTACT, IMG, formatForClass } from "@/lib/content";
+import { CLASS_OPTIONS, CLASS_SLUGS, CONTACT, FORMAT_OPTIONS, IMG, formatForClass } from "@/lib/content";
 import { INQUIRY_PRESET_EVENT, type InquiryPreset } from "@/lib/inquiry";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -202,12 +202,16 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
   const [classChoice, setClassChoice] = useState(preset.value);
-  // Derived, so changing the class always resets the format and a stale value can't be submitted.
-  const format = formatForClass(classChoice);
+  const [format, setFormat] = useState(() => formatForClass(preset.value) ?? "");
+
+  const chooseClass = (next: string) => {
+    setClassChoice(next);
+    setFormat(formatForClass(next) ?? "");
+  };
 
   // A "Reserve My Seat" / "Request Mentorship" click elsewhere on the page selects that class.
   useEffect(() => {
-    if (preset.n > 0) setClassChoice(preset.value);
+    if (preset.n > 0) chooseClass(preset.value);
   }, [preset]);
 
   return (
@@ -218,11 +222,7 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
         const errs = validate(data, "classChoice", "Choose a class or mentorship.");
-        // Format is fixed by class (classes in person, mentorship virtual); reject any other combination.
-        const expected = formatForClass(String(data.get("classChoice") ?? ""));
-        if (expected && data.get("format") !== expected) {
-          errs.format = `${data.get("classChoice")} is offered ${expected === "Virtual" ? "virtually" : "in person"} only.`;
-        }
+        if (!data.get("format")) errs.format = "Choose a preferred format.";
         setErrors(errs);
         setDone(Object.keys(errs).length === 0);
       }}
@@ -244,17 +244,18 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
             placeholder="Select one"
             options={CLASS_OPTIONS}
             value={classChoice}
-            onChange={setClassChoice}
+            onChange={chooseClass}
           />
         </Field>
         <Field id="ac-format" label="Preferred format" error={errors.format}>
           <Select
             id="ac-format"
             name="format"
-            placeholder={format ? "Select one" : "Select a class first"}
-            options={format ? [format] : []}
-            value={format ?? ""}
-            disabled={!format}
+            placeholder={classChoice ? "Select one" : "Select a class first"}
+            options={classChoice ? FORMAT_OPTIONS : []}
+            value={format}
+            onChange={setFormat}
+            disabled={!classChoice}
           />
         </Field>
         <Field id="ac-level" label="Experience level" span>
