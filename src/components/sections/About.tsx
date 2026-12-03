@@ -6,8 +6,8 @@ import { CountUp } from "@/components/ui/CountUp";
 import { ButtonLink } from "@/components/ui/buttons";
 
 /**
- * Defaults render the homepage version. The Academy page reuses it as "Meet your instructor",
- * and the About page as its hero (H1, extra top space for the fixed header, no button).
+ * Defaults render the homepage version. The About page reuses it as its hero
+ * (H1, extra top space for the fixed header, no button).
  */
 export function About({
   id = "about",
@@ -69,8 +69,7 @@ export function About({
             </Heading>
             <p className="mt-6 text-[16px] leading-relaxed text-ivory/75">
               For more than 15 years I&apos;ve designed weddings, corporate events and celebrations, over 500 experiences and
-              counting. Every event carries a signature: intention, elegance and details people remember. Now I teach the next
-              generation of planners to do the same.
+              counting. Every event carries a signature: intention, elegance and details people remember.
             </p>
             <div className="mt-9 grid grid-cols-1 gap-6 border-t border-copper/25 pt-8 sm:grid-cols-3">
               <div>

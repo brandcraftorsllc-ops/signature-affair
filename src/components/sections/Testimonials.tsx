@@ -7,7 +7,7 @@ type Row = (typeof TESTIMONIAL_ROWS)[number];
 export function Testimonials({
   rows = TESTIMONIAL_ROWS,
   lead = "What clients",
-  accent = "and students say.",
+  accent = "say.",
 }: {
   rows?: readonly Row[];
   lead?: string;
@@ -23,7 +23,7 @@ export function Testimonials({
             {lead} <span className="italic text-copper-deep">{accent}</span>
           </h2>
           <p className="mt-4 text-[12px] uppercase tracking-[0.14em] text-ink/40">
-            Sample testimonials shown until real client and student reviews are provided.
+            Sample testimonials shown until real client reviews are provided.
           </p>
         </Reveal>
       </div>

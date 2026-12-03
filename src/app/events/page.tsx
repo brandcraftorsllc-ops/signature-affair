@@ -9,7 +9,7 @@ import { LocationBand } from "@/components/sections/LocationBand";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Inquire } from "@/components/sections/Inquire";
 import { ButtonLink } from "@/components/ui/buttons";
-import { CONTACT_EVENT, TESTIMONIAL_ROWS } from "@/lib/content";
+import { CONTACT_EVENT } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 const HERO_IMG = "/images/events/newlyweds-dance-gold-floor.jpg";
@@ -22,9 +22,6 @@ export const metadata = pageMetadata({
   image: HERO_IMG,
   imageAlt: "Newlyweds dancing on a mirrored gold dance floor at an event designed by The Signature Affair",
 });
-
-// Wedding, Corporate and Celebration testimonials are the first homepage row.
-const EVENT_TESTIMONIALS = TESTIMONIAL_ROWS.filter((row) => row.every((t) => t.tag !== "Academy"));
 
 export default function EventsPage() {
   return (
@@ -57,8 +54,8 @@ export default function EventsPage() {
           </h2>
         }
       />
-      <Testimonials rows={EVENT_TESTIMONIALS} lead="What clients" accent="say." />
-      <Inquire initialTab="event" />
+      <Testimonials lead="What clients" accent="say." />
+      <Inquire />
     </SiteShell>
   );
 }

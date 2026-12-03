@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { CONTACT_ACADEMY, CONTACT_EVENT, NAV_LINKS } from "@/lib/content";
+import { CONTACT_EVENT, NAV_LINKS } from "@/lib/content";
 import { Logo, Monogram } from "@/components/ui/Logo";
 
 export function Header() {
@@ -16,9 +16,7 @@ export function Header() {
     to: isHome ? (l.homeHref ?? l.href) : l.href,
     active: !!l.route && pathname === l.route,
   }));
-  // Homepage CTAs keep their original targets; every other page sends them to /contact.
   const planHref = isHome ? "#inquire" : CONTACT_EVENT;
-  const academyHref = isHome ? "/academy" : CONTACT_ACADEMY;
 
   useEffect(() => {
     if (!open) return;
@@ -75,12 +73,6 @@ export function Header() {
               >
                 <span className="relative z-10">Plan My Event</span>
               </Link>
-              <Link
-                href={academyHref}
-                className="btn-shine inline-flex h-11 items-center rounded-full border border-copper/70 px-6 text-[12px] uppercase tracking-[0.18em] text-copper-light transition-all duration-300 hover:-translate-y-0.5 hover:border-copper hover:text-ivory"
-              >
-                <span className="relative z-10">Join the Academy</span>
-              </Link>
             </div>
 
             <button
@@ -96,11 +88,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile drawer */}
-      <div
-        className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`}
-        aria-hidden={!open}
-      >
+      <div className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
         <div
           onClick={close}
           className={`absolute inset-0 bg-signature/80 backdrop-blur-sm transition-opacity duration-500 ${
@@ -151,14 +139,6 @@ export function Header() {
               className="flex min-h-[50px] items-center justify-center rounded-full bg-copper text-[12px] uppercase tracking-[0.18em] text-signature"
             >
               Plan My Event
-            </Link>
-            <Link
-              href={academyHref}
-              onClick={close}
-              tabIndex={open ? 0 : -1}
-              className="flex min-h-[50px] items-center justify-center rounded-full border border-copper/60 text-[12px] uppercase tracking-[0.18em] text-copper-light"
-            >
-              Join the Academy
             </Link>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { SiteShell } from "@/components/layout/SiteShell";
 import { About } from "@/components/sections/About";
-import { HowIWork, WhatIDo, AcademyTeaser } from "@/components/about/AboutSections";
+import { HowIWork, WhatIDo } from "@/components/about/AboutSections";
 import { SignatureStatement } from "@/components/sections/SignatureStatement";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { LocationBand } from "@/components/sections/LocationBand";
@@ -23,7 +23,6 @@ export default function AboutPage() {
       <About id="about" eyebrow="About Dee" cta={null} asPageHero />
       <HowIWork />
       <WhatIDo />
-      <AcademyTeaser />
       <SignatureStatement />
       <Testimonials />
       <LocationBand

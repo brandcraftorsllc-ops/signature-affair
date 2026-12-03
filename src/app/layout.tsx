@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "The Signature Affair | Luxury Event Planner & Event Designer in Georgia",
     description:
-      "Luxury event planning and design across Georgia, and classes for aspiring planners ready to turn their passion into a business.",
+      "Luxury event planning and design across Georgia for weddings, corporate events and celebrations worth remembering.",
     path: "/",
     image: IMG.hero,
     imageAlt: "Candlelit ballroom framed by a gold mirrored arch, designed by The Signature Affair",

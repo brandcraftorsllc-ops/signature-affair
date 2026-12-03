@@ -40,7 +40,7 @@ export function Logo({
           The Signature Affair
         </span>
         <span className={`label-caps mt-1 whitespace-nowrap tracking-[0.34em] text-copper/80 ${tagCls}`}>
-          Event Design · Academy
+          Luxury Event Design
         </span>
       </span>
     </span>

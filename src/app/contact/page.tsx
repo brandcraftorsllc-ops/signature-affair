@@ -9,16 +9,16 @@ import { CONTACT, IMG } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact | Plan Your Event or Join the Academy | The Signature Affair",
+  title: "Contact | Plan Your Event | The Signature Affair",
   description:
-    "Start your signature affair. Call (762) 235-4905, email or send an inquiry to plan your event or join the Academy. Serving Georgia & Surrounding Areas.",
+    "Start your signature affair. Call (762) 235-4905, email or send an inquiry to plan your event. Serving Georgia & Surrounding Areas.",
   path: "/contact",
   image: IMG.inquireBackdrop,
   imageAlt: "Ivory flower wall behind a gold sweetheart table",
 });
 
 const NEXT_STEPS = [
-  { title: "We review your inquiry", body: "We read every detail you share about your event or your goals." },
+  { title: "We review your inquiry", body: "We read every detail you share about your event." },
   { title: "We schedule a consultation", body: "We set a time to talk through your vision, priorities and questions." },
   { title: "We start designing", body: "Design, planning and every detail begin to come together." },
 ];
@@ -35,7 +35,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         lead="Let's begin your"
         accent="signature affair."
-        intro="Planning an event or ready to learn? Share a few details below, or call or email, and we will take it from there."
+        intro="Planning an event? Share a few details below, or call or email, and we will take it from there."
       />
 
       <section className="relative bg-signature px-5 pb-4 sm:px-8">
@@ -90,7 +90,7 @@ export default function ContactPage() {
         </Reveal>
       </section>
 
-      <Inquire readQuery showHeading={false} />
+      <Inquire showHeading={false} />
 
       <EventProcess steps={NEXT_STEPS} eyebrow="What happens next" lead="Three simple" accent="steps." />
     </SiteShell>
