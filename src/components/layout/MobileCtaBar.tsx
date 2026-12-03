@@ -16,7 +16,7 @@ export function MobileCtaBar() {
           Plan My Event
         </Link>
         <Link
-          href={isHome ? "/academy" : CONTACT_ACADEMY}
+          href={isHome ? "#inquire" : CONTACT_ACADEMY}
           className="flex min-h-[48px] items-center justify-center rounded-full border border-copper/60 text-[11.5px] uppercase tracking-[0.16em] text-copper-light"
         >
           Academy

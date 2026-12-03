@@ -43,7 +43,6 @@ export const CONTACT = {
 export const NAV_LINKS: { label: string; href: string; homeHref?: string; route?: string }[] = [
   { label: "Home", href: "/", homeHref: "#top" },
   { label: "Events", href: "/events", route: "/events" },
-  { label: "Academy", href: "/academy", route: "/academy" },
   { label: "Portfolio", href: "/portfolio", route: "/portfolio" },
   { label: "About Dee", href: "/about", route: "/about" },
   { label: "Contact", href: "/contact", route: "/contact" },
@@ -243,10 +242,10 @@ export const FOOTER_EVENTS = [
 ];
 
 export const FOOTER_ACADEMY = [
-  { label: "Day-of Coordinator Class", href: "/academy#day-of-coordinator" },
-  { label: "Event Planning Business Class", href: "/academy#event-planning-business" },
-  { label: "Event Design & Décor Class", href: "/academy#event-design-decor" },
-  { label: "Private Mentorship", href: "/academy#private-mentorship" },
+  { label: "Day-of Coordinator Class", href: "/contact?tab=academy&class=day-of-coordinator" },
+  { label: "Event Planning Business Class", href: "/contact?tab=academy&class=event-planning-business" },
+  { label: "Event Design & Décor Class", href: "/contact?tab=academy&class=event-design-decor" },
+  { label: "Private Mentorship", href: "/contact?tab=academy&class=private-mentorship" },
 ];
 
 /* ---------- Events page ---------- */
