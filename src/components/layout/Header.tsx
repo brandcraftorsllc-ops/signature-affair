@@ -86,7 +86,7 @@ export function Header() {
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-copper/40 text-ivory lg:hidden"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-copper/40 text-ivory xl:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -94,7 +94,7 @@ export function Header() {
         </div>
       </header>
 
-      <div className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+      <div className={`fixed inset-0 z-[60] xl:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
         <div
           onClick={close}
           className={`absolute inset-0 bg-signature/80 backdrop-blur-sm transition-opacity duration-500 ${
