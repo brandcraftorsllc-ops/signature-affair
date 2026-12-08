@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { CONTACT_EVENT, NAV_LINKS } from "@/lib/content";
+import { ACADEMY_HREF, CONTACT_EVENT, NAV_LINKS } from "@/lib/content";
 import { Logo, Monogram } from "@/components/ui/Logo";
 
 export function Header() {
@@ -73,6 +73,12 @@ export function Header() {
               >
                 <span className="relative z-10">Plan My Event</span>
               </Link>
+              <Link
+                href={ACADEMY_HREF}
+                className="btn-shine inline-flex h-11 items-center rounded-full border border-copper/70 px-6 text-[12px] uppercase tracking-[0.18em] text-copper-light transition-all duration-300 hover:-translate-y-0.5 hover:border-copper hover:text-ivory"
+              >
+                <span className="relative z-10">Join the Academy</span>
+              </Link>
             </div>
 
             <button
@@ -139,6 +145,14 @@ export function Header() {
               className="flex min-h-[50px] items-center justify-center rounded-full bg-copper text-[12px] uppercase tracking-[0.18em] text-signature"
             >
               Plan My Event
+            </Link>
+            <Link
+              href={ACADEMY_HREF}
+              onClick={close}
+              tabIndex={open ? 0 : -1}
+              className="flex min-h-[50px] items-center justify-center rounded-full border border-copper/60 text-[12px] uppercase tracking-[0.18em] text-copper-light"
+            >
+              Join the Academy
             </Link>
           </div>
         </div>

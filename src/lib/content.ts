@@ -43,6 +43,7 @@ export const CONTACT = {
 export const NAV_LINKS: { label: string; href: string; homeHref?: string; route?: string }[] = [
   { label: "Home", href: "/", homeHref: "#top" },
   { label: "Events", href: "/events", route: "/events" },
+  { label: "Academy", href: "/academy", route: "/academy" },
   { label: "Portfolio", href: "/portfolio", route: "/portfolio" },
   { label: "About Dee", href: "/about", route: "/about" },
   { label: "Contact", href: "/contact", route: "/contact" },
@@ -51,6 +52,9 @@ export const NAV_LINKS: { label: string; href: string; homeHref?: string; route?
 /** Where "Plan My Event" / "Join the Academy" go from pages that don't have their own form. */
 export const CONTACT_EVENT = "/contact?tab=event";
 export const CONTACT_ACADEMY = "/contact?tab=academy";
+
+/** The Academy page: every "Join the Academy" link goes here. */
+export const ACADEMY_HREF = "/academy";
 
 export const SITE_URL = "https://signature-affair.vercel.app";
 
@@ -242,10 +246,10 @@ export const FOOTER_EVENTS = [
 ];
 
 export const FOOTER_ACADEMY = [
-  { label: "Day-of Coordinator Class", href: "/contact?tab=academy&class=day-of-coordinator" },
-  { label: "Event Planning Business Class", href: "/contact?tab=academy&class=event-planning-business" },
-  { label: "Event Design & Décor Class", href: "/contact?tab=academy&class=event-design-decor" },
-  { label: "Private Mentorship", href: "/contact?tab=academy&class=private-mentorship" },
+  { label: "Day-of Coordinator Class", href: "/academy#day-of-coordinator" },
+  { label: "Event Planning Business Class", href: "/academy#event-planning-business" },
+  { label: "Event Design & Décor Class", href: "/academy#event-design-decor" },
+  { label: "Private Mentorship", href: "/academy#private-mentorship" },
 ];
 
 /* ---------- Events page ---------- */
@@ -315,7 +319,7 @@ export const EVENT_STEPS = [
 
 /* ---------- Academy page ---------- */
 
-export const ACADEMY_FORMATS = ["In-Person Hands-On Classes", "Virtual One-on-One Mentorship"];
+export const ACADEMY_FORMATS = ["In-Person Hands-On","Virtual One-on-One Mentorship"];
 
 /** Shared intro line, worded so the three classes read as in person only. */
 export const ACADEMY_INTRO =

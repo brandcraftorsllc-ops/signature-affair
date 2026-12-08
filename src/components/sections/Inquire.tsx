@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plane } from "lucide-react";
-import { CLASS_OPTIONS, CLASS_SLUGS, CONTACT, FORMAT_OPTIONS, IMG, formatForClass } from "@/lib/content";
+import { CLASS_OPTIONS, CLASS_SLUGS, CONTACT, IMG, formatForClass } from "@/lib/content";
 import { INQUIRY_PRESET_EVENT, type InquiryPreset } from "@/lib/inquiry";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -203,6 +203,8 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
   const [done, setDone] = useState(false);
   const [classChoice, setClassChoice] = useState(preset.value);
   const [format, setFormat] = useState(() => formatForClass(preset.value) ?? "");
+  // Private Mentorship is Virtual only; the three classes are In-Person only.
+  const allowedFormat = formatForClass(classChoice);
 
   const chooseClass = (next: string) => {
     setClassChoice(next);
@@ -222,7 +224,14 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
         const errs = validate(data, "classChoice", "Choose a class or mentorship.");
-        if (!data.get("format")) errs.format = "Choose a preferred format.";
+        // Each class has exactly one format; a stale or tampered value is corrected, not sent.
+        const expected = formatForClass(String(data.get("classChoice") ?? ""));
+        if (expected && data.get("format") !== expected) {
+          setFormat(expected);
+          errs.format = `This option is ${expected} only. We've updated the format, please submit again.`;
+        } else if (!data.get("format")) {
+          errs.format = "Choose a preferred format.";
+        }
         setErrors(errs);
         setDone(Object.keys(errs).length === 0);
       }}
@@ -251,8 +260,8 @@ function AcademyForm({ preset }: { preset: { value: string; n: number } }) {
           <Select
             id="ac-format"
             name="format"
-            placeholder={classChoice ? "Select one" : "Select a class first"}
-            options={classChoice ? FORMAT_OPTIONS : []}
+            placeholder={allowedFormat ? "Select one" : "Select a class first"}
+            options={allowedFormat ? [allowedFormat] : []}
             value={format}
             onChange={setFormat}
             disabled={!classChoice}

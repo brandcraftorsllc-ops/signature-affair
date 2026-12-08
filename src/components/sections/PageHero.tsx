@@ -1,9 +1,11 @@
+import type { StaticImageData } from "next/image";
 import { Photo } from "@/components/ui/Photo";
 
 /** Inner-page hero: the homepage hero's photo treatment and entrance animation, at a shorter height. */
 export function PageHero({
   img,
   alt,
+  imgPosition,
   eyebrow,
   lead,
   accent,
@@ -11,8 +13,9 @@ export function PageHero({
   actions,
   children,
 }: {
-  img: string;
+  img: string | StaticImageData;
   alt: string;
+  imgPosition?: string;
   eyebrow: string;
   lead: string;
   accent: string;
@@ -24,7 +27,7 @@ export function PageHero({
     <section className="relative isolate w-full overflow-hidden bg-signature">
       <div className="absolute inset-0">
         <div className="saf-hero-img absolute inset-0 h-full w-full [animation-delay:150ms]">
-          <Photo src={img} alt={alt} sizes="100vw" priority />
+          <Photo src={img} alt={alt} sizes="100vw" priority position={imgPosition} />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-signature via-signature/80 to-signature/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-signature via-signature/20 to-signature/70" />

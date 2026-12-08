@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CONTACT_ACADEMY, CONTACT_EVENT } from "@/lib/content";
+import { ACADEMY_HREF, CONTACT_EVENT } from "@/lib/content";
 
 export function MobileCtaBar() {
   const isHome = usePathname() === "/";
@@ -16,7 +16,7 @@ export function MobileCtaBar() {
           Plan My Event
         </Link>
         <Link
-          href={isHome ? "#inquire" : CONTACT_ACADEMY}
+          href={ACADEMY_HREF}
           className="flex min-h-[48px] items-center justify-center rounded-full border border-copper/60 text-[11.5px] uppercase tracking-[0.16em] text-copper-light"
         >
           Academy

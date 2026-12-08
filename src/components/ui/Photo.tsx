@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 
 /**
  * Fills its positioned parent with an object-cover image, mirroring the
@@ -10,12 +10,15 @@ export function Photo({
   sizes,
   priority = false,
   contain = false,
+  position,
 }: {
-  src: string;
+  src: string | StaticImageData;
   alt: string;
   sizes: string;
   priority?: boolean;
   contain?: boolean;
+  /** object-position, e.g. "50% 20%". */
+  position?: string;
 }) {
   return (
     <span className="relative block h-full w-full overflow-hidden">
@@ -27,6 +30,7 @@ export function Photo({
         priority={priority}
         quality={82}
         className={contain ? "object-contain" : "object-cover"}
+        style={position ? { objectPosition: position } : undefined}
       />
     </span>
   );
