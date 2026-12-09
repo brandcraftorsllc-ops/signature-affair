@@ -40,6 +40,7 @@ export function About({
                   src={IMG.dee}
                   alt="Dee, Founder and Creative Director of The Signature Affair"
                   sizes="(min-width: 640px) 384px, 100vw"
+                  position="45% 35%"
                 />
               </div>
             </div>

@@ -15,7 +15,7 @@ export const IMG = {
   aboutBackdrop: EV("gold-stripe-wedding-cake"),
   inquireBackdrop: EV("ivory-flower-wall-sweetheart"),
   // Not yet replaced: no photo of Dee was supplied.
-  dee: "/images/dee-lyles.png",
+  dee: "/images/dee-founder.jpg",
 } as const;
 
 export const VIDEO = {
