@@ -38,8 +38,10 @@ export function FounderStory() {
         <Reveal delay={200}>
           <div className="mt-14 flex flex-col items-center text-center">
             <FlowerDivider />
-            <p className="mt-6 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] leading-snug text-ink">
-              Create with Passion. Execute with Excellence. Build with Purpose.
+            <p className="mt-6 text-balance font-display text-[clamp(1.3rem,2.4vw,1.7rem)] leading-snug text-ink">
+              Create with Passion. Execute with Excellence.
+              <br />
+              Build with Purpose.
             </p>
             <p className="mt-3 font-display text-[clamp(1.2rem,2.2vw,1.5rem)] italic text-copper-deep">
               Because Every Event Deserves a Signature.

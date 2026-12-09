@@ -33,14 +33,15 @@ export function Testimonials({
         </Reveal>
       </div>
 
-      <div className="relative mt-12 space-y-5">
-        {rows.map((row, r) => (
-          <div key={r} className="flex snap-x gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:justify-center lg:overflow-visible">
-            {row.map((t, i) => (
-              <Reveal key={t.quote} delay={i * 100}>
-                <article
-                  className={`glass-light flex w-[276px] shrink-0 snap-start flex-col justify-between rounded-[28px] p-7 sm:w-[330px] ${t.shift}`}
-                >
+      <div
+        className={`relative mx-auto mt-12 grid max-w-7xl gap-5 px-5 sm:grid-cols-2 sm:px-8 ${
+          Math.max(...rows.map((row) => row.length)) >= 3 ? "lg:grid-cols-3" : ""
+        }`}
+      >
+        {rows.map((row) =>
+            row.map((t, i) => (
+              <Reveal key={t.quote} delay={i * 100} className="h-full">
+                <article className="glass-light flex h-full flex-col justify-between rounded-[28px] p-7 sm:p-8">
                   <div>
                     <span className="inline-flex rounded-full bg-copper/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-copper-deep">
                       {t.tag}
@@ -52,9 +53,8 @@ export function Testimonials({
                   <p className="mt-6 text-[10.5px] uppercase tracking-[0.16em] text-ink/35">{t.who}</p>
                 </article>
               </Reveal>
-            ))}
-          </div>
-        ))}
+            )),
+        )}
       </div>
     </section>
   );
