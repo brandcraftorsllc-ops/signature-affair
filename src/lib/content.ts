@@ -224,9 +224,12 @@ export const CLASSES: {
 
 export const TESTIMONIAL_ROWS = [
   [
-    { tag: "Wedding", quote: "Dee turned a plain ballroom into something out of a magazine. Our guests are still talking about the tables.", who: "Sample client testimonial", shift: "" },
-    { tag: "Corporate", quote: "Our leadership dinner ran to the minute. We got to host our guests instead of managing the room.", who: "Sample client testimonial", shift: "lg:translate-y-6" },
-    { tag: "Celebration", quote: "Every anniversary detail felt personal, never pulled from a template. It was unmistakably ours.", who: "Sample client testimonial", shift: "lg:-translate-y-3" },
+    { tag: "Wedding", quote: "I had the absolute best experience with planning my daughter's recent wedding. The venue was beautiful, her decor was elegant and the service was excellent. All our guests are still talking about what a beautiful wedding experience. Thank you Ms. Dee for a beautiful, memorable evening.", who: "Christine M.", shift: "" },
+    { tag: "Wedding", quote: "Dee and her team were amazing. We were pleased with the services provided. We received exceptional customer care from our first visit to the night we walked out the doors after our wedding. Our family and friends were in awe with this beautiful venue, decor, food, and kindness. Going forward, any event I have I will contact Dee because I know my experience will be epic!", who: "Dana Bivens", shift: "lg:translate-y-6" },
+  ],
+  [
+    { tag: "Event", quote: "Amazing experience with Elegant Affairs Conference & Event Center!!! They have super exceeded my expectations in every essence of compliment. I would HIGHLY RECOMMEND working with Dee, the CEO of Elegant Affairs. I will be contacting her for future endeavors.", who: "Jrsygrl 4LYF", shift: "lg:-translate-y-3" },
+    { tag: "Venue", quote: "Ms. Rivers was excellent to work with. Her staff was able to give us a tour of the event hall in person before we booked the place. We will definitely use her space again.", who: "Amit Patel", shift: "lg:translate-y-4" },
   ],
   [
     { tag: "Academy", quote: "The Day-of Coordinator class gave me a process I could actually run at my next event.", who: "Sample student testimonial", shift: "lg:-translate-y-3" },

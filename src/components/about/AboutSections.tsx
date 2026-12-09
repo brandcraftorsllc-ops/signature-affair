@@ -5,6 +5,52 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { FlowerDivider } from "@/components/ui/FlowerDivider";
 
+/** Founder bio, as supplied by the client. */
+const FOUNDER_BIO = [
+  "Her entrepreneurial journey includes successfully owning and operating an award-winning event space in Cobb County, Georgia. Over the years, she and her talented team have curated countless memorable experiences, earned exceptional client testimonials, and built a reputation for creativity, professionalism, elegance, and excellence.",
+  "Her passion extends beyond designing and executing beautiful events. As an accomplished entrepreneur, educator, and mentor, she is equally passionate about empowering aspiring event professionals to discover their potential, develop their talents, and turn their Passion into Profit.",
+  "Through her academy, professional development classes, and personalized mentorship, she shares her industry knowledge, proven business strategies, and firsthand experience to help others confidently navigate the event industry. Whether you aspire to become an event planner, elevate your design skills, establish your own event space, or build a profitable business, she provides the education, guidance, and tools to help turn your vision into reality.",
+  "The Signature Affair represents more than a return to the event industry. It represents an evolution of passion, purpose, creativity, and excellence, with a commitment to creating extraordinary experiences while inspiring the next generation of event professionals.",
+  "Whether you are seeking a beautifully curated celebration, looking to expand your creative talents, or ready to embark on your entrepreneurial journey, allow The Signature Affair to be a part of your story.",
+];
+
+export function FounderStory() {
+  return (
+    <section className="relative overflow-hidden bg-champagne px-5 py-24 sm:px-8 lg:py-32">
+      <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-blush/50 blur-3xl" />
+      <div className="relative mx-auto max-w-3xl">
+        <Reveal>
+          <SectionIntro
+            tone="light"
+            align="center"
+            eyebrow="Meet our Founder & Creative Director"
+            lead="An evolution of"
+            accent="passion and purpose."
+          />
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="mt-12 space-y-6 text-[16px] leading-relaxed text-ink/75">
+            {FOUNDER_BIO.map((p) => (
+              <p key={p.slice(0, 32)}>{p}</p>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal delay={200}>
+          <div className="mt-14 flex flex-col items-center text-center">
+            <FlowerDivider />
+            <p className="mt-6 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] leading-snug text-ink">
+              Create with Passion. Execute with Excellence. Build with Purpose.
+            </p>
+            <p className="mt-3 font-display text-[clamp(1.2rem,2.2vw,1.5rem)] italic text-copper-deep">
+              Because Every Event Deserves a Signature.
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /** Three principles, each body taken from copy already on the site. */
 const PRINCIPLES = [
   {

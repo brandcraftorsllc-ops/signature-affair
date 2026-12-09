@@ -38,13 +38,13 @@ export function About({
               <div className="h-[440px] w-full sm:h-[520px]">
                 <Photo
                   src={IMG.dee}
-                  alt="Dee, founder and lead designer of The Signature Affair"
+                  alt="Dee, Founder and Creative Director of The Signature Affair"
                   sizes="(min-width: 640px) 384px, 100vw"
                 />
               </div>
             </div>
             <span className="absolute -bottom-4 left-4 rounded-full bg-copper px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-signature shadow-[0_18px_40px_-18px_rgba(201,138,94,0.9)]">
-              Founder &amp; Lead Designer
+              Founder &amp; Creative Director
             </span>
             <figure className="absolute -right-2 top-8 w-[92px] overflow-hidden rounded-2xl border border-copper/50 bg-signature shadow-[0_18px_40px_-18px_rgba(201,138,94,0.9)] sm:-right-6 sm:w-[112px]">
               <LoopVideo
@@ -63,13 +63,14 @@ export function About({
         <Reveal delay={120} className="lg:col-span-7">
           <div className="glass-dark rounded-[28px] p-7 sm:p-11">
             {eyebrow && <p className="label-caps mb-3 text-copper">{eyebrow}</p>}
-            <p className="font-script text-[28px] text-copper-light">hello, I&apos;m</p>
+            <p className="font-script text-[28px] text-copper-light">meet our founder</p>
             <Heading className="mt-1 font-display text-[clamp(2.2rem,4.4vw,3.4rem)] font-medium leading-[1.05] text-ivory">
               Dee
             </Heading>
             <p className="mt-6 text-[16px] leading-relaxed text-ivory/75">
-              For more than 15 years I&apos;ve designed weddings, corporate events and celebrations, over 500 experiences and
-              counting. Every event carries a signature: intention, elegance and details people remember.
+              With more than 15 years of experience in event planning, design, and project management, our Founder &amp;
+              Creative Director brings together creative vision, exceptional leadership, and entrepreneurial expertise to
+              transform ideas into extraordinary experiences.
             </p>
             <div className="mt-9 grid grid-cols-1 gap-6 border-t border-copper/25 pt-8 sm:grid-cols-3">
               <div>
