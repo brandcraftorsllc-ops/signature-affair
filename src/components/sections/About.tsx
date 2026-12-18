@@ -1,5 +1,4 @@
-import { IMG, VIDEO } from "@/lib/content";
-import { LoopVideo } from "@/components/ui/LoopVideo";
+import { IMG } from "@/lib/content";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
@@ -47,17 +46,6 @@ export function About({
             <span className="absolute -bottom-4 left-4 rounded-full bg-copper px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-signature shadow-[0_18px_40px_-18px_rgba(201,138,94,0.9)]">
               Founder &amp; Creative Director
             </span>
-            <figure className="absolute -right-2 top-8 w-[92px] overflow-hidden rounded-2xl border border-copper/50 bg-signature shadow-[0_18px_40px_-18px_rgba(201,138,94,0.9)] sm:-right-6 sm:w-[112px]">
-              <LoopVideo
-                src={VIDEO.award.src}
-                poster={VIDEO.award.poster}
-                label="Unboxing a Best of Awards recognition"
-                className="aspect-[9/16] w-full object-cover"
-              />
-              <figcaption className="bg-signature/90 px-2 py-1.5 text-center text-[8.5px] uppercase tracking-[0.18em] text-copper-light">
-                Award-Winning
-              </figcaption>
-            </figure>
           </div>
         </Reveal>
 
